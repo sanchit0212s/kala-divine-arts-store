@@ -1,10 +1,23 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
 export default function AdminDashboard() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const token = localStorage.getItem('kala_admin_token');
+    if (!token) {
+      router.replace('/login');
+    } else {
+      router.replace('/orders');
+    }
+  }, [router]);
+
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-3xl font-semibold mb-2">Kala Admin</h1>
-        <p className="text-gray-400 text-sm">Dashboard coming soon.</p>
-      </div>
+    <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="text-gray-400 text-sm">Redirecting…</div>
     </div>
   );
 }
