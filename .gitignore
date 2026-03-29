@@ -1,4 +1,39 @@
+# Dependencies
 node_modules
+.pnpm-store
+
+# Build outputs
 dist
-.vite
+.next
+out
+build
+
+# Prisma
+prisma/migrations
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.staging
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Vite (reference app at root)
+.vite
+
+# Turbo / cache
+.turbo
+
+# Test coverage
+coverage
+
+# TypeScript
+*.tsbuildinfo
